@@ -1,4 +1,24 @@
+# UniChat — Web
 
+Real-time communication platform for university environments. Migration of 
+the original desktop application (WPF / .NET 8) to the web, with a Supabase 
+backend (PostgreSQL + Auth + Realtime).
+
+> **Stack:** React 19 · TypeScript · Vite · Tailwind CSS · Framer Motion · Supabase JS · React Router · LiveKit (WebRTC)
+
+🔗 **Live demo:** [unichat-web-omega.vercel.app](https://unichat-web-omega.vercel.app)
+
+## Overview
+
+UniChat integrates real-time messaging, voice channels, academic management, 
+collaborative breakout rooms, community servers with invite links, an 
+admin panel, and a technical support module — all in a single platform 
+designed for the university environment.
+
+## Architecture
+
+**Feature-based pattern** with internal layers per feature (instead of 
+classic MVC, which doesn't fit React's component model):
 
 | Layer        | File           | Responsibility                                   |
 | ----------- | --------------------------- | ------------------------------------------------- |
