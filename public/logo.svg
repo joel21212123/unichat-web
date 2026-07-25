@@ -1,0 +1,46 @@
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="UniChat">
+  <defs>
+    <linearGradient id="mesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#ec4899"/>
+      <stop offset="50%"  stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Right column of U (solid purple) -->
+  <rect x="138" y="38" width="32" height="98" rx="6" fill="#6d28d9"/>
+
+  <!-- Right curve at the base of U -->
+  <path d="M 154 130 Q 154 168 116 168 L 100 168"
+        stroke="#6d28d9" stroke-width="32" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Left side: stylized mesh "U" -->
+  <g fill="none" stroke="url(#mesh)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- outer arc -->
+    <path d="M 50 40 L 50 130 Q 50 168 88 168 L 100 168"/>
+    <path d="M 62 40 Q 58 90 64 130"/>
+    <path d="M 74 40 Q 70 90 80 132"/>
+    <path d="M 86 40 Q 84 90 96 140"/>
+    <path d="M 96 40 Q 96 96 110 152"/>
+    <!-- horizontal threads -->
+    <path d="M 50 58 L 96 58"/>
+    <path d="M 49 76 L 92 76"/>
+    <path d="M 49 94 L 92 96"/>
+    <path d="M 50 112 L 100 116"/>
+    <path d="M 54 130 L 110 138"/>
+    <path d="M 64 150 L 114 158"/>
+  </g>
+
+  <!-- Speech bubble at bottom right -->
+  <circle cx="172" cy="158" r="22" fill="url(#bubble)"/>
+  <path d="M 156 168 L 148 182 L 162 172 Z" fill="url(#bubble)"/>
+
+  <!-- White cursor arrow inside bubble -->
+  <path d="M 167 146 L 167 167 L 171.5 162.5 L 175.5 170 L 178.5 168.5 L 174.5 161 L 181 160 Z"
+        fill="#ffffff"/>
+</svg>

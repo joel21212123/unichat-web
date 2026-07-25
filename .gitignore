@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Supabase temp files (project ref, org id)
+supabase/.temp/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Claude Code
+.claude/
+
+# Technical documentation (internal, contains infra details)
+DOCUMENTACION_TECNICA_UNICHAT.docx
+DOCUMENTACION_TECNICA_UNICHAT.md
+
+# Presentation / exposition files (large binaries, internal)
+EXPOSICION_MODULOS_UNICHAT.docx
+EXPOSICION_MODULOS_UNICHAT.md
+EXPOSICION_UNICHAT_DIAGRAMAS.docx
+
+# Binary office files
+*.docx
+*.pptx
+
+# Audit report (keep if .md, skip if .docx)
+AUDITORIA_PRODUCCION_UNICHAT.docx
+
+.vercel
+CLAUDE.md

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unichat - Diagramas de Exposición</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --subtle: #94a3b8;
+    --gold: #d4a017;
+    --blue: #3b82f6;
+    --green: #22c55e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 2rem;
+  }
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--gold), #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--subtle);
+    margin-bottom: 3rem;
+    font-size: 1rem;
+  }
+  .diagram-card {
+    background: var(--card);
+    border: 1px solid rgba(148,163,184,0.15);
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    page-break-inside: avoid;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .diagram-card h2 {
+    background: rgba(212,160,23,0.08);
+    border-bottom: 1px solid rgba(148,163,184,0.12);
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .diagram-card h2 .num {
+    background: var(--gold);
+    color: #0f172a;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  .diagram-body {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    background: white;
+    overflow-x: auto;
+  }
+  .diagram-body .mermaid {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media print {
+    body { padding: 0; background: white; color: black; }
+    .diagram-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .diagram-card h2 { background: #f8f8f8; color: #333; }
+    .diagram-card h2 .num { background: #333; color: white; }
+    .diagram-body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎓 UNICHAT</h1>
+<p class="subtitle">Diagramas de Arquitectura para Sustentación — Junio 2026</p>
+
+<!-- 1. ARQUITECTURA GENERAL -->
+<div class="diagram-card">
+  <h2><span class="num">1</span> Arquitectura General del Sistema</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    subgraph NAV["🌐 NAVEGADOR — SPA React 19"]
+        direction LR
+        W["Welcome"] --> A["Auth"]
+        A --> APP["App Shell"]
+        APP --> ADM["Admin Panel"]
+    end
+
+    subgraph CAPAS["📦 CAPAS DE LA APLICACIÓN"]
+        direction TB
+        V["🖥️ VIEW LAYER — Páginas + Componentes"]
+        H["🪝 HOOKS LAYER — Estado + Efectos"]
+        S["🔧 SERVICE LAYER — 66 funciones en adminService.ts"]
+        SH["📦 SHARED LAYER — supabase.ts + db(schema)"]
+    end
+
+    subgraph BaaS["☁️ SUPABASE — Backend as a Service"]
+        direction LR
+        PG["PostgREST (REST)"]
+        RT["Realtime (WS)"]
+        AU["Auth (JWT)"]
+        ST["Storage (S3)"]
+        EF["Edge Functions (Deno)"]
+    end
+
+    subgraph DB["🗄️ POSTGRESQL 15+ — 7 Schemas"]
+        direction LR
+        ID["identity"]
+        AC["academic"]
+        CH["chat"]
+        SC["security"]
+        OP["ops"]
+        SO["social"]
+    end
+
+    V --> H --> S --> SH
+    SH --> PG & RT & AU & ST & EF
+    PG & RT & AU & ST --> DB
+    EF --> LK["🎙️ LiveKit SFU — Voz/Video"]
+
+    style NAV fill:#0f172a,stroke:#d4a017,stroke-width:2px,color:#e2e8f0
+    style CAPAS fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+    style BaaS fill:#1a2e1a,stroke:#22c55e,stroke-width:2px,color:#e2e8f0
+    style DB fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#e2e8f0
+    </pre>
+  </div>
+</div>
+
+<!-- 2. PATRÓN DE CAPAS -->
+<div class="diagram-card">
+  <h2><span class="num">2</span> Patrón de Capas — Flujo de Datos</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph LR
+    subgraph L1["🖥️ VIEW LAYER"]
+        V1["AdminUsersPage"]
+        V2["AdminDashboard"]
+        V3["SettingsModal"]
+    end
+    subgraph L2["🪝 HOOKS LAYER"]
+        H1["useState / useEffect"]
+    end
+    subgraph L3["🔧 SERVICE LAYER"]
+        S1["getAllUsers()"]
+        S2["getMetrics()"]
+    end
+    subgraph L4["📦 SHARED LAYER"]
+        SH1["supabase.ts"]
+    end
+    subgraph L5["☁️ SUPABASE"]
+        SU["PostgREST → PostgreSQL"]
+    end
+
+    L1 -->|"importa hooks"| L2
+    L2 -->|"importa services"| L3
+    L3 -->|"db('schema')"| L4
+    L4 -->|"HTTPS + JWT"| L5
+
+    style L1 fill:#1e293b,stroke:#3b82f6,color:#bfdbfe
+    style L2 fill:#1e293b,stroke:#a855f7,color:#e9d5ff
+    style L3 fill:#1e293b,stroke:#22c55e,color:#bbf7d0
+    style L4 fill:#1e293b,stroke:#d4a017,color:#fef3c7
+    style L5 fill:#1a2e1a,stroke:#22c55e,color:#bbf7d0
+    </pre>
+  </div>
+</div>
+
+<!-- 3. ROLES Y GUARDS -->
+<div class="diagram-card">
+  <h2><span class="num">3</span> Jerarquía de Roles y Control de Acceso</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    LOGIN["🔐 /auth — Login"]
+
+    SUPER["👑 SUPER ADMIN — nivel_admin = 'general'<br/>✅ Dashboard · Usuarios · Auditoría · Reportes<br/>✅ Académico · Anuncios · Solicitudes · Voz · Tickets"]
+
+    UNI["🏫 ADMIN UNIVERSITARIO — nivel_admin = 'universitario'<br/>✅ Dashboard · Académico · Anuncios · Voz · Tickets<br/>✅ Solicitudes (1ra revisión)<br/>❌ Usuarios · Auditoría · Reportes"]
+
+    USER["👤 USUARIO REGULAR — nivel_admin = NULL<br/>✅ App normal (académico/personal)<br/>✅ Settings Modal<br/>❌ Admin Panel"]
+
+    LOGIN --> SUPER
+    LOGIN --> UNI
+    LOGIN --> USER
+
+    UNI -.->|"RequireSuperAdmin ❌"| SUPER
+
+    style LOGIN fill:#0f172a,stroke:#a855f7,stroke-width:2px,color:#e9d5ff
+    style SUPER fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    style UNI fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style USER fill:#1a2e1a,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    </pre>
+  </div>
+</div>
+
+<!-- 4. MAPA DE NAVEGACIÓN -->
+<div class="diagram-card">
+  <h2><span class="num">4</span> Mapa de Navegación — Admin Panel</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    ROOT["/admin-panel"]
+
+    subgraph COMUN["Módulos Compartidos — Admin Uni + Super Admin"]
+        DASH["📊 Dashboard — Métricas en tiempo real"]
+        ACAD["🗂️ Catálogo Académico — Carreras/Ciclos/Cursos/Grupos"]
+        ANUN["📢 Anuncios — CRUD + Toggle Activo/Inactivo"]
+        SOL["📋 Solicitudes — Eliminación/Suspensión/Reactivación"]
+        VOZ["🎤 Canales de Voz — Monitoreo + On/Off"]
+        TICK["🎫 Tickets — Lista + Detalle + Respuesta"]
+    end
+
+    subgraph EXCL["🔒 Exclusivos Super Admin"]
+        USERS["🧑‍🎓 Usuarios — CRUD + Roles + Estados"]
+        AUDIT["🔐 Auditoría — Logs del sistema"]
+        REP["📊 Reportes — 4 categorías + CSV"]
+    end
+
+    ROOT --> DASH
+    DASH --> COMUN
+    DASH --> EXCL
+
+    style ROOT fill:#0f172a,stroke:#d4a017,stroke-width:3px,color:#fef3c7
+    style COMUN fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style EXCL fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    </pre>
+  </div>
+</div>
+
+<!-- 5. JERARQUÍA ACADÉMICA -->
+<div class="diagram-card">
+  <h2><span class="num">5</span> Jerarquía Académica — Datos Maestros</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    CARRERA["🏛️ CARRERA — academic.carrera<br/>Ej: Ingeniería de Sistemas · Código: ING-SIS"]
+    CICLO["📅 CICLO — academic.ciclo<br/>Ej: 2025-I · Estado: Abierto | Planificado | Cerrado"]
+    CURSO["📚 CURSO — academic.curso<br/>Ej: Cálculo I · Créditos: 3 · Docente: FK → identity"]
+    GRUPO["👥 GRUPO — academic.grupo_academico<br/>Ej: Grupo A"]
+    MIEMBRO["👤 MIEMBRO — academic.grupo_miembro<br/>usuario_id → identity.usuario_base · rol: Alumno/Docente"]
+
+    CARRERA -->|"1:N"| CICLO
+    CICLO -->|"1:N"| CURSO
+    CURSO -->|"1:N"| GRUPO
+    GRUPO -->|"1:N"| MIEMBRO
+
+    style CARRERA fill:#1e293b,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    style CICLO fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style CURSO fill:#1e293b,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style GRUPO fill:#1e293b,stroke:#a855f7,stroke-width:2px,color:#e9d5ff
+    style MIEMBRO fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#fed7aa
+    </pre>
+  </div>
+</div>
+
+<!-- 6. PATRÓN CROSS-SCHEMA -->
+<div class="diagram-card">
+  <h2><span class="num">6</span> Patrón Cross-Schema Split Query</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+sequenceDiagram
+    participant UI as 🖥️ AdminAcademicPage
+    participant SVC as 🔧 adminService
+    participant DB as 🗄️ PostgREST
+
+    Note over UI,DB: ❌ PostgREST NO soporta JOINs entre schemas distintos
+
+    UI->>SVC: getCursos()
+    SVC->>DB: db('academic').from('curso').select('*')
+    DB-->>SVC: cursos[] (con docente_id UUID)
+    SVC->>SVC: Extraer IDs únicos
+    SVC->>DB: db('identity').from('usuario_base').select('id,nombre').in('id', ids)
+    DB-->>SVC: docentes[] (id + nombre)
+    SVC->>SVC: Merge en memoria: docenteMap[id] = nombre
+    SVC-->>UI: cursos[] con docente_nombre ✅
+
+    Note over UI,DB: ✅ Se aplica en 10+ funciones del adminService
+    </pre>
+  </div>
+</div>
+
+<!-- 7. FLUJO DE SOLICITUDES -->
+<div class="diagram-card">
+  <h2><span class="num">7</span> Flujo de Solicitudes — Doble Nivel de Aprobación</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph LR
+    USER["👤 Usuario<br/>Solicita eliminación"]
+    TICKET["📝 Ticket<br/>tipo: 'eliminacion'<br/>nivel: 'uni'"]
+    UNI["🏫 Admin<br/>Universitario<br/>1ra Revisión"]
+    AP["✅ Aprueba<br/>→ Escala a<br/>Super Admin"]
+    REJ["❌ Rechaza<br/>con motivo"]
+    SUPER["👑 Super Admin<br/>Revisión Final"]
+    EJEC["⚡ Ejecuta RPC:<br/>eliminar_usuario<br/>_definitivo()"]
+    REJ2["❌ Rechaza<br/>definitivamente"]
+
+    USER --> TICKET --> UNI
+    UNI --> AP & REJ
+    AP --> SUPER
+    SUPER --> EJEC & REJ2
+
+    style USER fill:#1a2e1a,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style TICKET fill:#1e293b,stroke:#a855f7,stroke-width:2px,color:#e9d5ff
+    style UNI fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style SUPER fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    style AP fill:#1a3a1a,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style REJ fill:#3a1a1a,stroke:#ef4444,stroke-width:2px,color:#fecaca
+    style EJEC fill:#1a3a1a,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style REJ2 fill:#3a1a1a,stroke:#ef4444,stroke-width:2px,color:#fecaca
+    </pre>
+  </div>
+</div>
+
+<!-- 8. SISTEMA DE TICKETS -->
+<div class="diagram-card">
+  <h2><span class="num">8</span> Sistema de Tickets de Soporte</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    subgraph UI["🖥️ AdminTicketsPage — Panel Dividido"]
+        direction LR
+        subgraph LEFT["📋 Lista de Tickets"]
+            L1["🔍 Búsqueda por texto"]
+            L2["🎛️ Filtros: Todos | Abiertos | Leídos | En curso | Resueltos | Cerrados"]
+            L3["📝 Cada ticket: Asunto + Usuario + Prioridad + Estado"]
+        end
+        subgraph RIGHT["📨 Detalle del Ticket"]
+            R1["📌 Header: Badges de estado/prioridad/categoría"]
+            R2["📝 Descripción original del usuario"]
+            R3["📤 Respuesta enviada (panel azul)"]
+            R4["✏️ Textarea para responder"]
+            R5["🔄 Cambiar estado: Abierto→Leído→En curso→Resuelto→Cerrado"]
+        end
+    end
+
+    DB["🗄️ ops.ticket_soporte — 13 columnas<br/>categoria: técnico|académico|administrativo|general<br/>prioridad: baja|media|alta<br/>estado: abierto|leido|en_curso|resuelto|cerrado"]
+
+    LEFT --> RIGHT --> DB
+
+    style UI fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#e2e8f0
+    style LEFT fill:#1e293b,stroke:#a855f7,stroke-width:1px,color:#e9d5ff
+    style RIGHT fill:#1e293b,stroke:#22c55e,stroke-width:1px,color:#bbf7d0
+    style DB fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    </pre>
+  </div>
+</div>
+
+<!-- 9. REPORTES -->
+<div class="diagram-card">
+  <h2><span class="num">9</span> Generación de Reportes — 4 Consultas en Paralelo</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    UI["🖥️ AdminReportesPage<br/>📅 Selector de rango de fechas + [Generar reporte]"]
+
+    PARALLEL["⚡ getReportData(desde, hasta)<br/>Promise.all() — 4 esquemas consultados simultáneamente"]
+
+    Q1["identity.usuario_base<br/>COUNT(*) GROUP BY DATE<br/>→ Nuevos usuarios por día"]
+    Q2["academic.grupo_academico<br/>COUNT(*) GROUP BY DATE<br/>→ Grupos creados por día"]
+    Q3["chat.mensaje<br/>COUNT(*) GROUP BY DATE<br/>→ Mensajes enviados por día"]
+    Q4["ops.anuncio_institucional<br/>COUNT(*) GROUP BY DATE<br/>→ Anuncios publicados por día"]
+
+    RESULT["📊 RESULTADOS"]
+    CARDS["4 Tarjetas de resumen<br/>con mini-gráfico de barras (7 días)"]
+    TABLE["Tabla de Actividad Diaria<br/>+ Estado del Sistema (Óptimo/Alta/Carga Alta)"]
+    CSV["📥 Exportar CSV<br/>unichat-reporte-{desde}-{hasta}.csv"]
+
+    UI --> PARALLEL
+    PARALLEL --> Q1 & Q2 & Q3 & Q4
+    Q1 & Q2 & Q3 & Q4 --> RESULT
+    RESULT --> CARDS & TABLE
+    TABLE --> CSV
+
+    style UI fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style PARALLEL fill:#1e293b,stroke:#a855f7,stroke-width:2px,color:#e9d5ff
+    style RESULT fill:#1e293b,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style CSV fill:#1a2e1a,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    </pre>
+  </div>
+</div>
+
+<!-- 10. SEGURIDAD RLS -->
+<div class="diagram-card">
+  <h2><span class="num">10</span> Sistema de Seguridad — Row Level Security</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    subgraph C1["🔐 CAPA 1: Supabase Auth (JWT)"]
+        JWT["Usuario se autentica → Recibe token JWT<br/>Cada request a PostgREST incluye el token<br/>auth.uid() identifica al usuario en políticas RLS"]
+    end
+
+    subgraph C2["🛡️ CAPA 2: Row Level Security (PostgreSQL)"]
+        direction LR
+        P1["identity.usuario_base<br/>SELECT/UPDATE → is_admin()"]
+        P2["academic.*<br/>CRUD → is_admin()<br/>SELECT → propio grupo"]
+        P3["ops.ticket_soporte<br/>Gestión → is_admin()<br/>Usuario → solo sus tickets"]
+        P4["security.auditoria<br/>SELECT → is_admin()<br/>❌ Usuario sin acceso"]
+    end
+
+    subgraph C3["⚡ CAPA 3: Función SECURITY DEFINER"]
+        SD["CREATE FUNCTION identity.is_admin()<br/>RETURNS boolean<br/>LANGUAGE sql SECURITY DEFINER<br/><br/>Se ejecuta con privilegios del dueño<br/>NO del usuario que la llama<br/>→ Puede leer perfil_usuario sin restricción RLS"]
+    end
+
+    JWT --> C2
+    C2 --> SD
+
+    style C1 fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style C2 fill:#1e293b,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style C3 fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    style JWT fill:#0f172a,stroke:#3b82f6,color:#e2e8f0
+    style SD fill:#0f172a,stroke:#d4a017,color:#e2e8f0
+    </pre>
+  </div>
+</div>
+
+<!-- 11. INFRAESTRUCTURA 360 -->
+<div class="diagram-card">
+  <h2><span class="num">11</span> Infraestructura Completa — Visión 360°</h2>
+  <div class="diagram-body">
+    <pre class="mermaid">
+graph TB
+    CDN["🌐 CDN / Nginx<br/>Vite Build · unichat.pe"]
+
+    REACT["⚛️ REACT SPA — 17 Features<br/>Feature-Based Architecture<br/>3,500+ líneas de admin panel"]
+
+    subgraph SB["☁️ SUPABASE — Backend as a Service"]
+        direction LR
+        PG["📡 PostgREST<br/>REST API"]
+        RT["🔌 Realtime<br/>WebSocket"]
+        AU["🔐 Auth<br/>JWT + OTP"]
+        ST["📦 Storage<br/>S3-compatible"]
+    end
+
+    PGDB["🗄️ POSTGRESQL 15+<br/>7 Schemas · 30+ Tablas<br/>RLS en todas las tablas"]
+
+    EF["⚡ EDGE FUNCTIONS (Deno)"]
+    EF1["livekit-token → JWT para LiveKit"]
+    EF2["scan-file → VirusTotal SHA-256"]
+
+    LK["🎙️ LIVEKIT SFU<br/>WebRTC · Voz + Video"]
+
+    CDN --> REACT
+    REACT --> PG & RT & AU & ST
+    PG & RT & AU & ST --> PGDB
+    REACT --> EF
+    EF --> EF1 & EF2
+    EF1 --> LK
+
+    style CDN fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#e2e8f0
+    style REACT fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#bfdbfe
+    style SB fill:#1a2e1a,stroke:#22c55e,stroke-width:2px,color:#bbf7d0
+    style PGDB fill:#1a1a0a,stroke:#d4a017,stroke-width:2px,color:#fef3c7
+    style EF fill:#1e293b,stroke:#a855f7,stroke-width:2px,color:#e9d5ff
+    style LK fill:#1e293b,stroke:#f59e0b,stroke-width:2px,color:#fed7aa
+    </pre>
+  </div>
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+      fontFamily: 'Segoe UI, system-ui, sans-serif',
+      fontSize: '14px',
+      primaryColor: '#d4a017',
+      primaryTextColor: '#1e293b',
+      primaryBorderColor: '#d4a017',
+      lineColor: '#64748b',
+      secondaryColor: '#1e293b',
+      tertiaryColor: '#0f172a',
+    },
+    flowchart: {
+      useMaxWidth: true,
+      htmlLabels: true,
+      curve: 'basis',
+      padding: 20,
+    },
+    sequence: {
+      useMaxWidth: true,
+      diagramMarginX: 50,
+      diagramMarginY: 20,
+      actorMargin: 50,
+      width: 150,
+      height: 65,
+      boxMargin: 10,
+      boxTextMargin: 5,
+    },
+  });
+</script>
+
+</body>
+</html>

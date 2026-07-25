@@ -1,0 +1,19 @@
+{
+  "name": "UniChat",
+  "short_name": "UniChat",
+  "description": "Plataforma de chat universitario — mensajería, voz y colaboración académica.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1117",
+  "theme_color": "#6366f1",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity", "social"]
+}
