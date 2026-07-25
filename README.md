@@ -83,14 +83,6 @@ Requires a `.env.local` file with credentials from your own Supabase
 project (see `.env.example` for the required variables). No real 
 credentials are included in this repository for security reasons.
 
-## Screenshots
-
-| Home | Authentication (mobile) |
-|---|---|
-| ![Home](./docs/screenshots/home.png) | ![Auth mobile](./docs/screenshots/auth-mobile.png) |
-
-![App start](./docs/screenshots/start.png)
-
 ## Development team
 
 Group project developed for the Web Engineering course (UCV Piura, 2026):
