@@ -1,0 +1,452 @@
+@import 'tailwindcss';
+
+/* ==========================================================
+   UniChat — Design tokens
+   Variables drive theme + context (Académico / Personal).
+   Switching the body[data-context] attribute swaps tokens
+   without re-rendering the React tree.
+   ========================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --c-bg:        #07060d;
+  --c-bg-soft:   #0f0d1a;
+  --c-bg-raised: #161324;
+  --c-border:    #221d34;
+  --c-border-strong: #2c2541;
+
+  /* Text */
+  --c-text:        #f4f3fb;
+  --c-text-muted:  #a8a3c2;
+  --c-text-subtle: #6e6886;
+
+  /* Accents — overridden per context */
+  --c-primary:        #8b5cf6;
+  --c-primary-hover:  #7c4ef0;
+  --c-primary-soft:   #1f1730;
+  --c-primary-glow:   rgba(139, 92, 246, 0.45);
+  --c-secondary:      #38bdf8;
+
+  /* Semantic */
+  --c-success: #34d399;
+  --c-warning: #fbbf24;
+  --c-danger:  #f87171;
+  --c-danger-soft: #2a121b;
+
+  /* Field states */
+  --field-bg:       #0d0b17;
+  --field-border:   #2a2440;
+  --field-border-focus: var(--c-primary);
+  --field-border-error: var(--c-danger);
+  --field-shadow-focus: 0 0 0 3px var(--c-primary-glow);
+  --field-shadow-error: 0 0 0 3px rgba(248, 113, 113, 0.18);
+
+  /* Misc */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow-soft: 0 10px 40px -12px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 80px -10px var(--c-primary-glow);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ====== Context: Académico (institutional, indigo/blue) ====== */
+body[data-context='academico'] {
+  --c-primary:       #6c8ef5;
+  --c-primary-hover: #5a7ee8;
+  --c-primary-soft:  #131a2c;
+  --c-primary-glow:  rgba(108, 142, 245, 0.42);
+  --c-secondary:     #38bdf8;
+}
+
+/* ====== Context: Personal (warmer, violet/pink) ====== */
+body[data-context='personal'] {
+  --c-primary:       #c084fc;
+  --c-primary-hover: #b070f0;
+  --c-primary-soft:  #2a1736;
+  --c-primary-glow:  rgba(192, 132, 252, 0.42);
+  --c-secondary:     #f472b6;
+}
+
+/* ====== Context: Soporte Técnico (teal/cyan) ====== */
+body[data-context='soporte'] {
+  --c-primary:       #14b8a6;
+  --c-primary-hover: #0f9c8c;
+  --c-primary-soft:  #0c2523;
+  --c-primary-glow:  rgba(20, 184, 166, 0.42);
+  --c-secondary:     #38bdf8;
+}
+
+/* ====== Context: Super Admin — LIGHT (default) ====== */
+body[data-context='superadmin'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --c-bg:        #f5f6f8;
+  --c-bg-soft:   #ffffff;
+  --c-bg-raised: #f0f1f4;
+  --c-border:    #e2e4ea;
+  --c-border-strong: #ccd0da;
+
+  /* Text */
+  --c-text:        #111827;
+  --c-text-muted:  #4b5563;
+  --c-text-subtle: #9ca3af;
+
+  /* Accents — gold/amber */
+  --c-primary:        #b8860b;
+  --c-primary-hover:  #9a720a;
+  --c-primary-soft:   #fef9e7;
+  --c-primary-glow:   rgba(184, 134, 11, 0.22);
+  --c-secondary:      #1e3a5f;
+
+  /* Semantic */
+  --c-success: #15803d;
+  --c-warning: #b45309;
+  --c-danger:  #dc2626;
+  --c-danger-soft: #fef2f2;
+
+  /* Fields */
+  --field-bg:             #ffffff;
+  --field-border:         #d1d5db;
+  --field-border-focus:   #b8860b;
+  --field-shadow-focus:   0 0 0 3px rgba(184, 134, 11, 0.18);
+  --field-shadow-error:   0 0 0 3px rgba(220, 38, 38, 0.15);
+
+  /* Shadows */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+/* ====== Context: Super Admin — DARK (toggle) ====== */
+body[data-context='superadmin'][data-sa-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces — dark navy */
+  --c-bg:        #0c0f18;
+  --c-bg-soft:   #131824;
+  --c-bg-raised: #1b2235;
+  --c-border:    #252d42;
+  --c-border-strong: #2e3a55;
+
+  /* Text */
+  --c-text:        #e2e8f0;
+  --c-text-muted:  #8895aa;
+  --c-text-subtle: #52606e;
+
+  /* Accents — gold/amber brighter for dark bg */
+  --c-primary:        #d4a017;
+  --c-primary-hover:  #b8860b;
+  --c-primary-soft:   #1c1500;
+  --c-primary-glow:   rgba(212, 160, 23, 0.28);
+  --c-secondary:      #93c5fd;
+
+  /* Semantic */
+  --c-success: #4ade80;
+  --c-warning: #fbbf24;
+  --c-danger:  #f87171;
+  --c-danger-soft: #1f0808;
+
+  /* Fields */
+  --field-bg:             #131824;
+  --field-border:         #252d42;
+  --field-border-focus:   #d4a017;
+  --field-shadow-focus:   0 0 0 3px rgba(212, 160, 23, 0.22);
+  --field-shadow-error:   0 0 0 3px rgba(248, 113, 113, 0.2);
+
+  /* Shadows */
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Transición suave al cambiar de modo — solo en elementos sin tabla */
+body[data-context='superadmin'] {
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.15s ease,
+    box-shadow 0.22s ease;
+}
+/* Heredar transición a todos los hijos excepto tabla */
+body[data-context='superadmin'] *:not(thead):not(tr):not(th):not(td):not(tbody) {
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.15s ease,
+    box-shadow 0.22s ease;
+}
+
+/* ====== Light theme (optional system preference) ====== */
+body[data-theme='light'] {
+  color-scheme: light;
+  --c-bg:        #f7f6fb;
+  --c-bg-soft:   #ffffff;
+  --c-bg-raised: #ffffff;
+  --c-border:    #e6e3f0;
+  --c-border-strong: #d2cde2;
+  --c-text:        #15131f;
+  --c-text-muted:  #525068;
+  --c-text-subtle: #8a8499;
+  --field-bg:      #ffffff;
+  --field-border:  #d8d3e7;
+  --shadow-soft:   0 10px 30px -12px rgba(40, 30, 80, 0.16);
+}
+
+/* ====== Base ====== */
+html, body, #root { height: 100%; }
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ====== Helpers ====== */
+.gradient-text {
+  background: linear-gradient(120deg, var(--c-primary) 0%, var(--c-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ====== Animations ====== */
+@keyframes uc-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.uc-shake { animation: uc-shake 0.42s ease-in-out; }
+
+@keyframes uc-gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes uc-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -20px, 0) scale(1.04); }
+}
+
+/* Halo dust used in welcome */
+.uc-halo {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: uc-float-slow 14s ease-in-out infinite;
+}
+
+/* ====== Stagger entrance (vanilla CSS) ======
+   Aplica `.uc-stagger-in` y opcional `--uc-delay` por elemento. */
+@keyframes uc-stagger-in {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.uc-stagger-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: uc-stagger-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--uc-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+/* ====== Card hover decorativa ====== */
+.uc-card {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease,
+    background-color 0.32s ease;
+}
+.uc-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--c-primary) 55%, transparent);
+  background-color: color-mix(in oklch, var(--c-primary) 8%, transparent);
+  box-shadow:
+    0 18px 40px -16px rgba(0, 0, 0, 0.55),
+    0 0 0 1px color-mix(in oklch, var(--c-primary) 35%, transparent),
+    0 0 60px -10px var(--c-primary-glow);
+}
+
+/* ====== Intro estilo Netflix ====== */
+.uc-intro-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  animation: uc-intro-fade 2.4s cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+.uc-intro-logo {
+  width: 130px;
+  height: 130px;
+  transform-origin: center;
+  animation: uc-intro-zoom 2.2s cubic-bezier(0.55, 0.06, 0.32, 1) forwards;
+  filter: drop-shadow(0 0 50px rgba(168, 85, 247, 0.55));
+}
+@keyframes uc-intro-zoom {
+  0%   { transform: scale(0.35) rotate(-3deg); opacity: 0; filter: blur(18px) drop-shadow(0 0 0 transparent); }
+  18%  { transform: scale(0.9)  rotate(0deg);  opacity: 1; filter: blur(0)    drop-shadow(0 0 30px rgba(168, 85, 247, 0.45)); }
+  62%  { transform: scale(7)    rotate(2deg);  opacity: 1; filter: blur(0)    drop-shadow(0 0 90px rgba(236, 72, 153, 0.85)); }
+  100% { transform: scale(22)   rotate(4deg);  opacity: 0; filter: blur(28px) drop-shadow(0 0 0 transparent); }
+}
+@keyframes uc-intro-fade {
+  0%, 78% { opacity: 1; }
+  100%    { opacity: 0; visibility: hidden; }
+}
+
+/* ====== Icon rail (Académico, Discord-style) ====== */
+.uc-rail-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.uc-rail-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  color: var(--c-text-muted);
+  background: var(--c-bg-raised);
+  transition:
+    border-radius 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.18s ease;
+}
+.uc-rail-link:hover .uc-rail-pill {
+  border-radius: 12px;
+  background: var(--c-primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.uc-rail-pill--active {
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -10px var(--c-primary-glow);
+}
+/* Indicador lateral (barrita izquierda al activo) */
+.uc-rail-link::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--c-text);
+  transform: translateY(-50%);
+  transition: height 0.22s ease;
+}
+.uc-rail-link:hover::before { height: 18px; }
+.uc-rail-link:has(.uc-rail-pill--active)::before { height: 30px; background: var(--c-primary); }
+
+/* Tooltip (data-label, lado derecho) */
+.uc-rail-link[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 50;
+}
+.uc-rail-link:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ====== Modal (portal) ====== */
+.uc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(3, 2, 8, 0.82);
+  backdrop-filter: blur(14px);
+  animation: uc-fade-in 0.18s ease;
+}
+.uc-modal-panel {
+  width: 100%;
+  max-height: calc(100vh - 3rem);
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: uc-modal-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes uc-fade-in {
+  from { opacity: 0 } to { opacity: 1 }
+}
+@keyframes uc-modal-pop {
+  from { transform: scale(0.96) translateY(8px); opacity: 0 }
+  to   { transform: scale(1)    translateY(0);   opacity: 1 }
+}
+
+/* ====== Carrusel — barra de progreso ====== */
+@keyframes uc-carousel-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.uc-carousel-nav {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  transform: translateY(-50%);
+  transition: background-color 0.18s, transform 0.18s;
+  backdrop-filter: blur(4px);
+}
+.uc-carousel-nav:hover {
+  background: var(--c-primary);
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Util — line-clamp seguro */
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-5 { display: -webkit-box; -webkit-line-clamp: 5; line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--c-border-strong);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--c-primary); background-clip: padding-box; }
